@@ -46,13 +46,13 @@ export const STANDARD_DISCOUNT_PERCENT = 20;
 export const BLACK_FRIDAY_API_SORT = 'createdAt:desc';
 
 /**
- * مهلت کمپین: یکشنبه ۸ آذر ۱۴۰۵، ساعت ۲۳:۵۹:۵۹ به وقت تهران.
+ * مهلت کمپین: جمعه ۱۳ آذر ۱۴۰۵، ساعت ۲۳:۵۹:۵۹ به وقت تهران.
  *
  * مقدار با آفستِ UTC ذخیره می‌شود تا نه منطقهٔ زمانی سرور و نه مرورگر روی
  * شمارش اثر نگذارد. این تاریخ با تاریخ انقضای تخفیفِ محصولات یکی نیست.
  */
 export const BLACK_FRIDAY_DEADLINE_UTC_MS = Date.parse(
-  '2026-11-29T23:59:59+03:30',
+  '2026-12-04T23:59:59+03:30',
 );
 
 export type BlackFridaySubcategory = {

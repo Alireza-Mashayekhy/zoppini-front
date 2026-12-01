@@ -16,11 +16,11 @@ import {
 } from '../lib/blackfriday/campaign';
 import type { CategoriesResponse } from '../services/features/categories/types';
 
-test('campaign deadline is Sunday 8 Azar 1405, 23:59:59 in Tehran', () => {
+test('campaign deadline is Friday 13 Azar 1405, 23:59:59 in Tehran', () => {
   // لحظهٔ مطلق مستقل از منطقهٔ زمانی سرور/مرورگر
   assert.equal(
     new Date(BLACK_FRIDAY_DEADLINE_UTC_MS).toISOString(),
-    '2026-11-29T20:29:59.000Z',
+    '2026-12-04T20:29:59.000Z',
   );
 
   const parts = new Intl.DateTimeFormat('en-u-ca-persian', {
@@ -46,13 +46,13 @@ test('campaign deadline is Sunday 8 Azar 1405, 23:59:59 in Tehran', () => {
       values.minute,
       values.second,
     ],
-    ['Sunday', '1405', '9', '8', '23', '59', '59'],
+    ['Friday', '1405', '9', '13', '23', '59', '59'],
   );
 });
 
 test('countdown parts are computed from the absolute deadline', () => {
   const beforeMinute = remainingUntilDeadline(
-    Date.parse('2026-11-29T20:29:00Z'),
+    Date.parse('2026-12-04T20:29:00Z'),
   );
   assert.deepEqual(beforeMinute, {
     days: 0,
@@ -63,7 +63,7 @@ test('countdown parts are computed from the absolute deadline', () => {
   });
 
   const weekBefore = remainingUntilDeadline(
-    Date.parse('2026-11-22T20:29:59Z'),
+    Date.parse('2026-11-27T20:29:59Z'),
   );
   assert.equal(weekBefore.days, 7);
   assert.equal(weekBefore.expired, false);

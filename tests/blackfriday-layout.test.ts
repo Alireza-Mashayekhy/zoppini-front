@@ -146,6 +146,8 @@ test('countdown keeps four units and the mobile full-height layout', () => {
     countdownCss,
     /calc\(100dvh - var\(--zp-header-h\) - var\(--zp-mobile-nav-h\)\)/,
   );
+  assert.match(page, /مهلت کمپین: ۱۳ آذر ۱۴۰۵\./);
+  assert.doesNotMatch(page, /۸ آذر ۱۴۰۵/);
 });
 
 test('scroll hint sits above the mobile bottom navigation', () => {
