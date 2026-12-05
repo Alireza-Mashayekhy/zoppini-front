@@ -10,6 +10,7 @@ import OrderItem from '@/components/dashboard/order-item';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useOrders } from '@/services/features/orders/hooks';
+import { useOrdersReturnSummary } from '@/services/features/returns/hooks';
 
 /**
  * فهرست سفارش‌ها.
@@ -28,6 +29,8 @@ export default function OrdersPage() {
 function OrdersList() {
   const params = useSearchParams();
   const { data: orders, isLoading, isError, refetch, isFetching } = useOrders();
+  const orderIds = orders?.data?.map(o => o.id) ?? [];
+  const { data: returnSummaries } = useOrdersReturnSummary(orderIds);
 
   const requestedOrderId = Number(params.get('order'));
   const pinnedOrderId =
@@ -111,6 +114,7 @@ function OrdersList() {
           <div key={order.id} data-order-id={order.id}>
             <OrderItem
               order={order}
+              returnSummary={returnSummaries?.[order.id]}
               expanded={expandedId === order.id}
               onToggle={() =>
                 setExpandedId(current => (current === order.id ? null : order.id))

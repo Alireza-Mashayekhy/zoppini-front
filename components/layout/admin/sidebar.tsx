@@ -14,6 +14,7 @@ import {
   Newspaper,
   Palette,
   Percent,
+  RotateCcw,
   Ruler,
   Search,
   Sparkles,
@@ -106,6 +107,11 @@ export default function AdminSidebar({
         link: '/admin/orders',
         icon: ListOrdered,
         name: 'سفارشات',
+      },
+      {
+        link: '/admin/returns',
+        icon: RotateCcw,
+        name: 'مرجوعی‌ها',
       },
       {
         link: '/admin/contact',

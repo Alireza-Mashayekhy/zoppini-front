@@ -171,6 +171,29 @@ export const endpoints = {
     transactions: '/wallet/transactions',
   },
 
+  returns: {
+    config: '/returns/config',
+    ordersSummary: '/returns/orders-summary',
+    orderEligibility: (orderId: number) => `/returns/order/${orderId}/eligibility`,
+    uploadImage: '/returns/uploads',
+    deleteStagedImage: (imageId: number) => `/returns/uploads/${imageId}`,
+    privateImage: (imageId: number) => `/returns/images/${imageId}`,
+    create: '/returns',
+    myList: '/returns',
+    myDetail: (idOrCode: number | string) =>
+      `/returns/${encodeURIComponent(String(idOrCode))}`,
+
+    adminList: '/admin/returns',
+    adminDetail: (id: number) => `/admin/returns/${id}`,
+    adminUpdateStatus: (id: number) => `/admin/returns/${id}/status`,
+    adminInspect: (id: number) => `/admin/returns/${id}/inspect`,
+    adminRefundPreview: (id: number) => `/admin/returns/${id}/refund-preview`,
+    adminRefundWallet: (id: number) => `/admin/returns/${id}/refund-wallet`,
+    adminDestinations: '/admin/returns/destinations',
+    adminUpdateDestination: (id: number) =>
+      `/admin/returns/destinations/${id}`,
+  },
+
   /** باشگاه مشتریان دایاتک */
   club: {
     me: '/club/me',

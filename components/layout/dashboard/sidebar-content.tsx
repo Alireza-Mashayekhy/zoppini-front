@@ -6,6 +6,7 @@ import {
   Heart,
   LayoutDashboard,
   LogOutIcon,
+  RotateCcw,
   ShoppingBag,
   User,
   Wallet,
@@ -19,6 +20,7 @@ import { useLogout } from '@/services/features/auth/hooks';
 const menuItems = [
   { icon: LayoutDashboard, label: 'داشبورد', href: '/dashboard' },
   { icon: ShoppingBag, label: 'سفارشات', href: '/dashboard/orders' },
+  { icon: RotateCcw, label: 'مرجوعی‌ها', href: '/dashboard/returns' },
   { icon: Wallet, label: 'کیف پول', href: '/dashboard/wallet' },
   { icon: Award, label: 'باشگاه مشتریان', href: '/dashboard/club' },
   { icon: User, label: 'پروفایل', href: '/dashboard/profile' },
@@ -47,7 +49,10 @@ export default function SidebarContent({ onItemClick }: SidebarContentProps) {
     >
       <ul className="space-y-1">
         {menuItems.map(item => {
-          const isActive = pathname === item.href;
+          const isActive =
+            item.href === '/dashboard'
+              ? pathname === '/dashboard'
+              : pathname === item.href || pathname.startsWith(`${item.href}/`);
 
           return (
             <li key={item.href}>
