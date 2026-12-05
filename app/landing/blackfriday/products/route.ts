@@ -36,6 +36,7 @@ export async function GET() {
         status: data.unavailable ? 503 : 200,
         headers: {
           'Cache-Control': 'no-store',
+          'X-Robots-Tag': 'noindex, nofollow',
           ...(data.unavailable ? { 'Retry-After': '5' } : {}),
         },
       },
@@ -44,7 +45,14 @@ export async function GET() {
     console.error('[blackfriday:route] collection request failed', error);
     return NextResponse.json(
       { products: [], categories: [], unavailable: true, state: 'unavailable' },
-      { status: 503, headers: { 'Cache-Control': 'no-store', 'Retry-After': '5' } },
+      {
+        status: 503,
+        headers: {
+          'Cache-Control': 'no-store',
+          'X-Robots-Tag': 'noindex, nofollow',
+          'Retry-After': '5',
+        },
+      },
     );
   }
 }

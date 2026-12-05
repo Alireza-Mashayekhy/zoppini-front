@@ -115,3 +115,13 @@ test('mobile search is an icon that opens the same focused search form as deskto
   assert.match(search, /<form\s+onSubmit=\{submitSearch\}\s+role="search"/);
   assert.doesNotMatch(search, /mobileControl/);
 });
+
+test('header and mobile bottom navigation do not link to /landing/blackfriday', () => {
+  const header = source('components/layout/public/header.tsx');
+  const mobileNav = source(
+    'components/layout/public/mobile-bottom-navigation.tsx',
+  );
+
+  assert.doesNotMatch(header, /\/landing\/blackfriday|BlackFridayLink/);
+  assert.doesNotMatch(mobileNav, /\/landing\/blackfriday|BlackFridayLink/);
+});

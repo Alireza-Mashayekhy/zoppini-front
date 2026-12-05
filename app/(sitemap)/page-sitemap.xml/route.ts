@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 
+import { resolvePageSitemapPaths } from '@/lib/page-sitemap';
 import {
   renderSitemapUrlset,
   SITEMAP_XML_CONTENT_TYPE,
@@ -7,38 +8,6 @@ import {
 } from '@/lib/sitemap-xml';
 import { getAllPageSeo } from '@/services/features/seo/server.api';
 import { PageSeoResponse } from '@/services/features/seo/types';
-
-/**
- * مسیرهای ثابت سایت که همیشه در page-sitemap.xml منتشر می‌شوند.
- *
- * چرا این فهرست وجود دارد؟ رکوردهای پنل سئو (`/api/seo/pages`) در حال حاضر
- * ۱۳ مسیرِ ثابت هستند که **همگی** `includeInPageSitemap: false` دارند؛ بنابراین
- * تکیه بر آن فلگ به‌تنهایی باعث می‌شد page-sitemap کاملاً خالی شود و پوششِ
- * فعلیِ سایت (۱۳ صفحه) از دست برود. این فهرست همان ۱۳ مسیرِ فعلی را حفظ
- * می‌کند و مدیر سئو می‌تواند با فعال کردنِ فلگ، مسیرهای تازه‌ای اضافه کند.
- */
-const STATIC_PAGES = [
-  '/',
-  '/about-us',
-  '/b2bsale',
-  '/blog',
-  '/branches',
-  '/contact',
-  '/digital-catalog',
-  '/discounted-products',
-  '/events',
-  '/frequently-asked-questions',
-  '/products',
-  '/return-and-exchange-conditions',
-  '/shopping_guide',
-];
-
-/** فقط مسیرهای داخلیِ امن (نه پروتکل-نسبی و نه بک‌اسلش). */
-function isSafeInternalPath(path: string): boolean {
-  return (
-    path.startsWith('/') && !path.startsWith('//') && !path.includes('\\')
-  );
-}
 
 /**
  * زمانِ واقعیِ تغییرِ یک صفحه‌ی ثابت.
@@ -62,22 +31,7 @@ function pageLastModified(entry?: PageSeoResponse): string | null {
 export async function GET() {
   const seoEntries = await getAllPageSeo();
   const seoByPath = new Map(seoEntries.map(entry => [entry.path, entry]));
-
-  const sitemapPaths = Array.from(
-    new Set([
-      ...STATIC_PAGES,
-      ...seoEntries
-        .filter(entry => entry.includeInPageSitemap)
-        .map(entry => entry.path),
-    ]),
-  ).filter(path => {
-    if (!isSafeInternalPath(path)) return false;
-
-    const seo = seoByPath.get(path);
-
-    // مسیرهای noindex یا دارای ریدایرکت نباید در نقشه سایت باشند.
-    return seo?.indexable !== false && !seo?.redirectTo;
-  });
+  const sitemapPaths = resolvePageSitemapPaths(seoEntries);
 
   const xml = renderSitemapUrlset(
     sitemapPaths.map(path => ({

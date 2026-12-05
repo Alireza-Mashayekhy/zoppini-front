@@ -2,6 +2,7 @@ import Link from 'next/link';
 
 import HomeImage from '@/components/shared/home-image';
 import { HomeImage as HomeImageData } from '@/lib/home-images';
+import { isBlackFridayLandingHref } from '@/lib/retired-links';
 
 /**
  * بنر فروش ویژه‌ی صفحه‌ی اصلی — اسلاید سوم.
@@ -21,6 +22,11 @@ export default function SaleBanner({ image }: { image?: HomeImageData }) {
     return null;
   }
 
+  const href =
+    image.linkUrl && !isBlackFridayLandingHref(image.linkUrl)
+      ? image.linkUrl
+      : '/products';
+
   return (
     <section
       id="home-sale"
@@ -29,7 +35,7 @@ export default function SaleBanner({ image }: { image?: HomeImageData }) {
       className="home-section home-section--full home-section--below-header relative w-full overflow-hidden bg-background"
     >
       <Link
-        href={image.linkUrl || '/products'}
+        href={href}
         aria-label={image.alt}
         className="relative block h-full w-full overflow-hidden bg-neutral-200"
       >

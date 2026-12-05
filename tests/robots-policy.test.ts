@@ -52,6 +52,7 @@ const NOINDEX_ROUTES: Array<{ route: string; file: string }> = [
   { route: '/admin', file: '(admin)/layout.tsx' },
   { route: '/compare', file: '(public)/compare/page.tsx' },
   { route: '/checkout', file: '(public)/checkout/layout.tsx' },
+  { route: '/landing/blackfriday', file: 'landing/blackfriday/page.tsx' },
 ];
 
 /** آیا یک پیشوندِ robots این مسیر را پوشش می‌دهد؟ */
@@ -125,6 +126,14 @@ describe('robots.txt vs page metadata — no Disallow/noindex conflicts', () => 
 
   it('keeps authentication routes non-indexable', () => {
     assert.match(readRouteFile('(auth)/layout.tsx'), /index:\s*false/);
+  });
+
+  it('marks /landing/blackfriday as both noindex and nofollow', () => {
+    const blackFridayPage = readRouteFile('landing/blackfriday/page.tsx');
+    assert.match(
+      blackFridayPage,
+      /robots:\s*\{[\s\S]*?index:\s*false[\s\S]*?follow:\s*false/,
+    );
   });
 });
 

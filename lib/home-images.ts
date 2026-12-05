@@ -1,4 +1,5 @@
 import { mediaUrl } from './media';
+import { isBlackFridayLandingHref } from './retired-links';
 
 /**
  * هم‌زمان‌سازی تصاویر قابل‌مدیریت صفحه اصلی.
@@ -180,13 +181,19 @@ export function resolveHomeImages(
       return [slot.key, defaultHomeImage(slot)] as const;
     }
 
+    const customLink = record.linkUrl?.trim();
+    const effectiveLink =
+      customLink && !isBlackFridayLandingHref(customLink)
+        ? customLink
+        : slot.defaultLink || null;
+
     return [
       slot.key,
       {
         desktop: mediaUrl(record.desktop),
         mobile: record.mobile ? mediaUrl(record.mobile) : null,
         alt: record.alt?.trim() || slot.defaultAlt,
-        linkUrl: record.linkUrl?.trim() || slot.defaultLink || null,
+        linkUrl: effectiveLink,
         isCustom: true,
       },
     ] as const;

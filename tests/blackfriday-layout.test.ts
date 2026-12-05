@@ -32,6 +32,19 @@ const scrollHintCss = read(
   'components/pages/blackfriday/scroll-hint.module.css',
 );
 
+test('landing page stays preserved for styles while marked noindex, nofollow', () => {
+  assert.match(
+    page,
+    /robots:\s*\{[\s\S]*?index:\s*false[\s\S]*?follow:\s*false/,
+  );
+  const header = read('components/layout/public/header.tsx');
+  const mobileNav = read(
+    'components/layout/public/mobile-bottom-navigation.tsx',
+  );
+  assert.doesNotMatch(header, /blackfriday|BlackFridayLink/i);
+  assert.doesNotMatch(mobileNav, /blackfriday|BlackFridayLink/i);
+});
+
 test('landing renders inside the shared storefront shell', () => {
   assert.match(page, /import Footer from '@\/components\/layout\/public\/footer'/);
   assert.match(page, /<Footer \/>/);

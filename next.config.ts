@@ -38,6 +38,24 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        source: '/landing/blackfriday',
+        headers: [
+          {
+            key: 'X-Robots-Tag',
+            value: 'noindex, nofollow',
+          },
+        ],
+      },
+      {
+        source: '/landing/blackfriday/:path*',
+        headers: [
+          {
+            key: 'X-Robots-Tag',
+            value: 'noindex, nofollow',
+          },
+        ],
+      },
+      {
         source: '/sw.js',
         headers: [
           {

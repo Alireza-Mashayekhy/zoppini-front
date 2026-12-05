@@ -309,7 +309,7 @@ test('product category listing renders actual product cards', async () => {
   assert.equal(res.status, 200, logs);
   assert.match(html, /محصول آزمایشی/);
   assert.match(html, /example-product/);
-  assert.match(html, /href="\/landing\/blackfriday"[^>]*>بلک فرایدی<\/a>/);
+  assert.doesNotMatch(html, /href="\/landing\/blackfriday"/);
 });
 
 test('Black Friday landing replaces the old page and keeps the storefront shell', async () => {
@@ -317,6 +317,11 @@ test('Black Friday landing replaces the old page and keeps the storefront shell'
   const { res, html } = await page('/landing/blackfriday');
   assert.equal(res.status, 200, logs);
   assert.match(res.headers.get('cache-control') ?? '', /no-store/);
+  assert.equal(res.headers.get('x-robots-tag'), 'noindex, nofollow');
+  assert.match(
+    html,
+    /<meta[^>]*name="robots"[^>]*content="noindex,\s*nofollow"/,
+  );
 
   // پوستهٔ واقعی سایت: هدر/فوتر مشترک، بدون هدر یا فوتر دوم
   assert.match(html, /<main[^>]*dir="rtl"/);
@@ -325,7 +330,7 @@ test('Black Friday landing replaces the old page and keeps the storefront shell'
   assert.equal((html.match(/aria-label="ناوبری موبایل"/g) ?? []).length, 1);
   assert.match(html, /<footer[^>]*id="site-footer"/);
   assert.equal((html.match(/<footer[^>]*id="site-footer"/g) ?? []).length, 1);
-  assert.match(html, /href="\/landing\/blackfriday"/);
+  assert.doesNotMatch(html, /href="\/landing\/blackfriday"/);
 
   // بخش‌های تأییدشده، به همان ترتیب
   assert.match(html, /بیشترین تخفیف‌ها/);

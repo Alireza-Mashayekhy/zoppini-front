@@ -32,6 +32,7 @@ Disallow: /api/
 #   /admin/*                        → app/(admin)/layout.tsx
 #   /compare                        → app/(public)/compare/page.tsx
 #   /checkout/*                     → app/(public)/checkout/layout.tsx
+#   /landing/blackfriday            → app/landing/blackfriday/page.tsx
 #
 # هزینه‌ی خزشِ این مسیرها ناچیز است (همگی پشت احراز هویت‌اند یا صفحه‌ای
 # تکی‌اند)، در حالی که Disallow کردنِ آن‌ها تضمینِ noindex را از بین می‌برد.

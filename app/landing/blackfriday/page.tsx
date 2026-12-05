@@ -28,6 +28,10 @@ export const metadata: Metadata = {
   title: 'BLACK FRIDAY | زوپینی',
   description:
     'بلک فرایدی زوپینی؛ تا ۷۰٪ تخفیف پوشاک مردانه. مهلت کمپین: ۱۳ آذر ۱۴۰۵.',
+  robots: {
+    index: false,
+    follow: false,
+  },
   alternates: { canonical: '/landing/blackfriday' },
   openGraph: {
     title: 'BLACK FRIDAY | زوپینی',

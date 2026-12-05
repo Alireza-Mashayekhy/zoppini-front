@@ -4,6 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 import { mediaUrl } from '@/lib/media';
+import { isBlackFridayLandingHref } from '@/lib/retired-links';
 import { BlogBlockItem } from '@/services/features/blog/types';
 
 /**
@@ -65,14 +66,19 @@ export default function BlogMediaGallery({
               </div>
             );
 
+          const linkUrl =
+            item.linkUrl && !isBlackFridayLandingHref(item.linkUrl)
+              ? item.linkUrl
+              : null;
+
           return (
             <figure key={`${item.url}-${index}`} className="space-y-2">
-              {item.linkUrl ? (
+              {linkUrl ? (
                 <Link
-                  href={item.linkUrl}
+                  href={linkUrl}
                   className="block"
-                  target={item.linkUrl.startsWith('http') ? '_blank' : undefined}
-                  rel={item.linkUrl.startsWith('http') ? 'noopener noreferrer' : undefined}
+                  target={linkUrl.startsWith('http') ? '_blank' : undefined}
+                  rel={linkUrl.startsWith('http') ? 'noopener noreferrer' : undefined}
                 >
                   {content}
                 </Link>

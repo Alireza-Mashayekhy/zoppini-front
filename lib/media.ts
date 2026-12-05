@@ -1,3 +1,5 @@
+import { stripBlackFridayLandingLinks } from './retired-links';
+
 /**
  * آدرس فایل‌های آپلودشده.
  *
@@ -57,10 +59,11 @@ export function isVideoPath(path?: string | null): boolean {
 export function resolveHtmlMedia(html?: string | null): string {
   if (!html) return '';
 
+  const cleaned = stripBlackFridayLandingLinks(html);
   const base = process.env.NEXT_PUBLIC_IMAGE_URL ?? '';
-  if (!base) return html;
+  if (!base) return cleaned;
 
-  return html.replace(
+  return cleaned.replace(
     /(\bsrc|\bposter)\s*=\s*(["'])([^"']*)\2/gi,
     (match, attribute: string, quote: string, url: string) => {
       if (!url || /^(https?:|data:|blob:|\/\/)/i.test(url)) return match;

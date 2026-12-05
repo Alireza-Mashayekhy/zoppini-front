@@ -106,3 +106,29 @@ test('ignores unknown slots', () => {
     false,
   );
 });
+
+test('falls back to /products when home.sale-banner points to /landing/blackfriday', () => {
+  for (const linkUrl of [
+    '/landing/blackfriday',
+    '/landing/blackfriday/',
+    '/landing/blackfriday?utm_source=home',
+    'https://zoppinico.com/landing/blackfriday',
+    'https://www.zoppinico.com/landing/blackfriday/',
+  ]) {
+    const images = resolveHomeImages([
+      {
+        slot: 'home.sale-banner',
+        desktop: 'desktop.webp',
+        mobile: null,
+        alt: 'بنر فروش ویژه',
+        linkUrl,
+      },
+    ]);
+
+    assert.equal(
+      images['home.sale-banner'].linkUrl,
+      '/products',
+      `expected ${linkUrl} to fall back to /products`,
+    );
+  }
+});

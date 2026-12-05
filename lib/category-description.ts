@@ -1,12 +1,14 @@
 import sanitizeHtml from 'sanitize-html';
 
+import { stripBlackFridayLandingLinks } from './retired-links';
+
 /**
  * توضیحات دسته‌بندی در پنل با ویرایشگر متن غنی نوشته می‌شود.
  * ساختار متن (تیتر، بند، لیست، لینک) حفظ می‌شود، ولی HTML هرگز خام و
  * بدون پاک‌سازی در صفحه‌ی عمومی قرار نمی‌گیرد.
  */
 export function cleanCategoryDescription(html?: string | null): string {
-  return sanitizeHtml(html || '', {
+  const sanitized = sanitizeHtml(html || '', {
     allowedTags: [
       'p',
       'br',
@@ -25,6 +27,8 @@ export function cleanCategoryDescription(html?: string | null): string {
     allowedAttributes: { a: ['href', 'title'] },
     allowedSchemes: ['http', 'https', 'mailto'],
   }).trim();
+
+  return stripBlackFridayLandingLinks(sanitized);
 }
 
 /**

@@ -127,7 +127,7 @@ export default function NewIn({ products }: NewInProps) {
       {/* Title — در موبایل فشرده‌تر تا کارت بزرگ‌تر و کامل‌تر دیده شود. */}
       <div className="shrink-0 pt-3 sm:pt-5">
         <LuxuryTitle className="px-4 pb-1 sm:p-10" left>
-          Black Friday
+          New In
         </LuxuryTitle>
       </div>
 

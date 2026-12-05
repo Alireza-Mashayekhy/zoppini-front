@@ -250,7 +250,7 @@ test('دایره‌ی فعال هیچ‌وقت از محدوده‌ی نقاط �
 /* ساختار صفحه و بخش‌ها                                                        */
 /* ────────────────────────────────────────────────────────────────────────── */
 
-test('ترتیب DOM و ناوبری صفحه اصلی: SaleBanner، سپس New In (Black Friday) و بعد Hero (۲ ویدیو)', () => {
+test('ترتیب DOM و ناوبری صفحه اصلی: SaleBanner، سپس New In و بعد Hero (۲ ویدیو)', () => {
   assert.ok(
     pageSrc.indexOf('<SaleBanner') < pageSrc.indexOf('<HeroNewInTransition'),
   );
@@ -606,9 +606,9 @@ test('پیشنهاد استایل در موبایل: ویدیوی ۱۶:۹ بال
   );
 });
 
-test('عنوان نمایشی بخش New In به Black Friday تغییر یافته و ساختار داده ثابت است', () => {
-  assert.match(newInSrc, /Black Friday/);
-  assert.doesNotMatch(newInSrc, /New In/);
+test('عنوان نمایشی بخش New In روی New In تنظیم شده و ساختار داده ثابت است', () => {
+  assert.match(newInSrc, />\s*New In\s*<\/LuxuryTitle>/);
+  assert.doesNotMatch(newInSrc, /Black Friday/);
   assert.ok(newInSrc.includes('products.map'));
   assert.ok(newInSrc.includes('useKeenSlider'));
   assert.ok(newInSrc.includes('discount={discount}'));
